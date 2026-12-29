@@ -17,7 +17,7 @@
 # =============================================================================
 # 📌 Purpose: before a commit is created, (1) lint-staged on the index, then
 #    (2) `npm run check` (tsc:typecheck → prettier:check → eslint:lint →
-#    layout:check → vitest:run → tsc:build). Does NOT run vitest:coverage.
+#    layout:check → vitest:run → jest:run → expo:export). Does NOT run vitest:coverage.
 # ▶️ Skip once: HUSKY=0 git commit …
 # ⚠️ Do NOT source .husky/_/husky.sh (deprecated in Husky v9+, fails in v10).
 # =============================================================================
@@ -37,11 +37,11 @@ HUSKY_DIR="$(CDPATH= cd -- "$(dirname "$0")" && pwd)"
 log_hook_banner "pre-commit"
 
 # ▶️ announce lint-staged (Prettier/ESLint on staged globs from package.json)
-log_go "npm run lint-staged"
+log_go "npm run lint-staged:run"
 
 # 🧪 if: lint-staged success → log ok; else → fail the hook immediately
 # 🔤 npm run lint-staged: package.scripts → node .devenv/deps/lint-staged/run.mjs
-if npm run lint-staged; then
+if npm run lint-staged:run; then
   # ✅ staged-file autofix / checks succeeded
   log_ok "lint-staged"
 else

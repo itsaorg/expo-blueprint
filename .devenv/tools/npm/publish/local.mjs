@@ -155,9 +155,6 @@ async function main() {
     return;
   }
 
-  logGo("Building package…");
-  run("npm run tsc:build");
-
   publishAsPlaceholder(placeholder);
 
   const after = await waitForPackageNameOnRegistry(name, {

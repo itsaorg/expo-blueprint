@@ -1,165 +1,150 @@
-# @itsaorg/ts-blueprint
+<!--
+ Copyright 2026 Astitv Singh <https://github.com/astitvsingh>.
+ SPDX-License-Identifier: Apache-2.0
+-->
 
-[![CI](https://github.com/itsaorg/ts-blueprint/actions/workflows/ci.yml/badge.svg)](https://github.com/itsaorg/ts-blueprint/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/@itsaorg/ts-blueprint.svg)](https://www.npmjs.com/package/@itsaorg/ts-blueprint)
+# 📱 Expo Blueprint (`@itsaorg/expo-blueprint`)
+
+[![CI](https://github.com/itsaorg/expo-blueprint/actions/workflows/ci.yml/badge.svg)](https://github.com/itsaorg/expo-blueprint/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/@itsaorg/expo-blueprint.svg)](https://www.npmjs.com/package/@itsaorg/expo-blueprint)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-26-brightgreen.svg)](https://nodejs.org/)
-[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-0A66C2.svg)](https://itsaorg.github.io/ts-blueprint/)
 
-A TypeScript library template with everything a new package needs on day one: strict TypeScript on Node.js 26, ESLint, Prettier, Vitest, TypeDoc, Husky hooks, Changesets, Git Flow scripts, CI, and an npm release workflow with provenance. One command scaffolds a new project from it.
+Start an app for iOS, Android and web with one command. It follows Expo's own `create-expo-app` template for SDK 58 (Expo Router, TypeScript, native tabs, light and dark themes) and adds EAS build profiles, component tests and the full [`@itsaorg/ts-blueprint`](https://github.com/itsaorg/ts-blueprint) toolchain: ESLint, Prettier, Vitest, Husky, Changesets, Git Flow scripts and CI.
 
 ## 🗂️ Table Of Contents
 
-- [@itsaorg/ts-blueprint](#itsaorgts-blueprint)
+- [📱 Expo Blueprint (`@itsaorg/expo-blueprint`)](#-expo-blueprint-itsaorgexpo-blueprint)
   - [🗂️ Table Of Contents](#️-table-of-contents)
   - [📋 Requirements](#-requirements)
   - [🚀 Quick start](#-quick-start)
+  - [🧭 Templates](#-templates)
   - [🧰 Init CLI options](#-init-cli-options)
-  - [🏗️ Or use it as a GitHub template](#️-or-use-it-as-a-github-template)
-  - [📦 What you get](#-what-you-get)
+  - [🧱 What your app has](#-what-your-app-has)
+  - [🪪 Name and store identifiers](#-name-and-store-identifiers)
   - [⌨️ Everyday commands](#️-everyday-commands)
-  - [🚢 Publishing your package](#-publishing-your-package)
-  - [⚙️ GitHub settings for your new repo](#️-github-settings-for-your-new-repo)
-  - [🙋 Help](#-help)
+  - [🏪 Building for the stores](#-building-for-the-stores)
   - [🤝 Contributing](#-contributing)
   - [📄 License](#-license)
 
 ## 📋 Requirements
 
-- Node.js 26 (`.nvmrc` pins the major)
-- npm, which ships with Node.js
+- Node.js 26 and npm
 - Git
-- Git Flow AVH, if you want the branch scripts (`npm run gf:*`). Install it from the [AVH wiki](https://github.com/petervanderdoes/gitflow-avh/wiki/Installation) and check it with `git flow version`.
+- A phone with [Expo Go](https://expo.dev/go), an Android emulator or an iOS simulator. The web version needs only a browser.
+- Git Flow AVH, if you want the branch scripts (`npm run gf:*`)
 
 On Windows, use Git Bash.
 
 ## 🚀 Quick start
 
 ```bash
-npx @itsaorg/ts-blueprint init my-lib
+npx @itsaorg/expo-blueprint init my-app
+cd my-app
+npm start
 ```
 
-The CLI asks for the folder, the npm package name, a description, the author and the GitHub `owner/repo`. Press Enter to accept each default. Then it:
+The CLI asks for the package name, description, author, GitHub repository and template. Press Enter to accept each default. It then copies the template, creates a git repository with `main` and `develop`, and runs `npm run setup`, which installs everything and runs the full check.
 
-```mermaid
-flowchart LR
-    Q["❓ Questions"] --> F["⬇️ Template at its version tag"]
-    F --> S["🏗️ Copy the files"]
-    S --> P["📦 package.json gets your identity"]
-    P --> G["🌱 git repo with main + develop"]
-    G --> I["📥 npm run setup"]
-```
+`npm start` shows a QR code for your phone. Press `a` for Android, `i` for iOS or `w` for the web.
 
-When it finishes:
+## 🧭 Templates
+
+| Template         | What you get                                                                    |
+| :--------------- | :------------------------------------------------------------------------------ |
+| `tabs` (default) | Two screens with the platform's own tab bar, and a matching tab bar on the web. |
+| `blank`          | One empty screen in a stack.                                                    |
 
 ```bash
-cd my-lib
-npm run check
+npx @itsaorg/expo-blueprint init my-app --template blank
 ```
-
-`npm run check` runs the same gate as CI: typecheck, format, lint, layout, tests and build. Write your code under `src/` and your tests under `tests/`.
 
 ## 🧰 Init CLI options
 
-| Option                                                            | What it does                                                                                          |
-| ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `-y`, `--yes`                                                     | Takes every default and asks nothing                                                                  |
-| `--name <n>`, `--description <d>`, `--author <a>`, `--repo <o/r>` | Gives the answers up front                                                                            |
-| `--dry-run`                                                       | Shows what would change and writes nothing                                                            |
-| `--force`                                                         | Replaces files that differ from the template                                                          |
-| `--no-git`                                                        | Does not create the git repo                                                                          |
-| `--no-install`                                                    | Does not run `npm run setup`                                                                          |
-| `--ref <ref>`                                                     | Copies another template tag or branch (default: the CLI's own version)                                |
-| `--<option> <choice>`                                             | Answers a question a template adds, such as `--mode server` in nextjs-blueprint (`--help` lists them) |
-| `-h`, `--help` / `-v`, `--version`                                | Shows help or the version                                                                             |
+| Option                          | What it does                                             |
+| :------------------------------ | :------------------------------------------------------- |
+| `--template <tabs\|blank>`      | Picks the template (default `tabs`).                     |
+| `-y`, `--yes`                   | Takes every default and asks nothing.                    |
+| `--name`, `--description`       | Sets the package name and description.                   |
+| `--author`, `--repo <o/r>`      | Sets the author and the GitHub repository.               |
+| `--dry-run`                     | Shows what it would do and writes nothing.               |
+| `--force`                       | Replaces files that differ from the blueprint.           |
+| `--no-git`, `--no-install`      | Skips the git repository or `npm run setup`.             |
+| `--ref <tag>`, `--source <dir>` | Uses another tag, or a local copy of the blueprint.      |
+| `-h`, `--help`                  | Lists every option. `-v`, `--version` shows the version. |
 
-It is safe to run again in the same folder: files that already match are skipped, and files you changed are kept unless you pass `--force`. The new project gets the template files only, not the template's git history, pending changesets, docs site or the CLI itself.
+You can run it again in the same folder. It skips files that already match and keeps files you changed, unless you pass `--force`.
 
-## 🏗️ Or use it as a GitHub template
+## 🧱 What your app has
 
-1. Open [itsaorg/ts-blueprint](https://github.com/itsaorg/ts-blueprint) and click **Use this template** → **Create a new repository**.
-2. Tick **Include all branches**, so `develop` comes along.
-3. Clone your new repository and install:
+| Path                            | What it is                                                               |
+| :------------------------------ | :----------------------------------------------------------------------- |
+| `src/app/`                      | The screens. Each file is a route.                                       |
+| `src/components/`, `src/hooks/` | Themed text and views, the tab bar and the color scheme hooks.           |
+| `src/constants/theme.ts`        | Colors, fonts and spacing.                                               |
+| `assets/images/`                | The app icon, splash image and tab icons. Replace them with yours.       |
+| `app.json`                      | The app's settings.                                                      |
+| `app.config.ts`                 | Adds the app's name and identifiers from `package.json`.                 |
+| `eas.json`                      | The `development`, `preview` and `production` build profiles.            |
+| `tests/app/`                    | Component tests: Jest with `jest-expo` and React Native Testing Library. |
+| `tests/unit/`                   | Tests for plain TypeScript, with Vitest.                                 |
 
-```bash
-git clone <your-repo-url>
-cd <your-repo>
-npm run setup
-```
+Files ending in `.web.ts` or `.web.tsx` replace their neighbor in the web build.
 
-4. Replace the blueprint identity before you publish:
+## 🪪 Name and store identifiers
 
-| File                   | What to change                                                                               |
-| ---------------------- | -------------------------------------------------------------------------------------------- |
-| `package.json`         | `name`, `description`, `keywords`, `repository.url`, `bugs`, `homepage`, `author`, `funding` |
-| `package-lock.json`    | Refresh with `npm install` after renaming `package.json`                                     |
-| `NOTICE`               | Package name and one-line description                                                        |
-| `CHANGELOG.md`         | Clear it for your first release                                                              |
-| `.github/CITATION.cff` | Title, authors, `repository-code`, `url`                                                     |
-| `.github/FUNDING.yml`  | Your sponsors handle                                                                         |
-| `.github/CODEOWNERS`   | Your owners or team                                                                          |
-| `.github/SUPPORT.md`   | Links to your repository                                                                     |
-| `configs/typedoc.json` | `"name"`                                                                                     |
+`app.config.ts` works these out from `package.json`. For the package `@acme/field-notes` in the repository `acme/field-notes`:
 
-The init CLI does most of this for you, so it is the shorter path.
+| Setting                                | Value                 |
+| :------------------------------------- | :-------------------- |
+| Display name                           | `Field Notes`         |
+| Slug                                   | `field-notes`         |
+| Link scheme                            | `fieldnotes://`       |
+| iOS bundle identifier, Android package | `com.acme.fieldnotes` |
 
-## 📦 What you get
+To choose your own, set `name`, `slug`, `scheme`, `ios.bundleIdentifier` or `android.package` in `app.json`. A value there always wins.
 
-```text
-src/                Your library code (the package entry is dist/)
-tests/              Unit and consumer tests (Vitest)
-configs/            ESLint, Prettier, Vitest, TypeDoc and tsconfig pieces
-.devenv/            The scripts behind every npm run command
-.github/            CI and release workflows, issue forms, PR template, labels
-.husky/             Git hooks: format and lint on commit, the full gate on push
-.changeset/         Changesets for versioning
-docs/               TypeDoc site for GitHub Pages
-```
+> [!IMPORTANT]
+> A store identifier can't change after the first release. Set `ios.bundleIdentifier` and `android.package` in `app.json` before you publish, so that renaming the package later does not change them.
 
 ## ⌨️ Everyday commands
 
-| Command                      | What it does                                         |
-| ---------------------------- | ---------------------------------------------------- |
-| `npm run setup`              | Checks Git and Node.js, installs, then runs `check`  |
-| `npm run check`              | The full gate: typecheck, format, lint, tests, build |
-| `npm run vitest:run`         | Runs the tests                                       |
-| `npm run prettier:write`     | Formats the code                                     |
-| `npm run gf:feature:start`   | Starts a feature branch from an issue                |
-| `npm run changeset:add`      | Records a change for the next version                |
-| `npm run gf:feature:publish` | Opens the pull request                               |
-| `npm run gf:feature:finish`  | Merges it and cleans up                              |
-| `npm run docify:typedoc`     | Rebuilds the API docs in `docs/`                     |
+| Command                                  | What it does                                                          |
+| :--------------------------------------- | :-------------------------------------------------------------------- |
+| `npm start`                              | Starts the dev server. `npm run android`, `ios` and `web` open one.   |
+| `npm run check`                          | Runs types, format, lint, layout, both test suites and all bundles.   |
+| `npm run jest:run`, `npm run vitest:run` | Runs the component tests or the unit tests.                           |
+| `npm run build -- --platform web`        | Bundles the web app into `dist/`. Without a platform, it bundles all. |
+| `npm run expo:serve`                     | Serves the web build from `dist/`.                                    |
+| `npm run expo:install -- expo-camera`    | Adds a package at the version this SDK supports.                      |
+| `npm run expo:doctor`                    | Looks for known problems, such as mismatched versions.                |
+| `npm run expo:prebuild`                  | Generates the native `ios/` and `android/` folders. Git ignores both. |
 
-Every tool runs through `npm run`, so you never need a global TypeScript, ESLint or Vitest. Your project's `.github/CONTRIBUTING.md` lists every script and the full branch and release flow.
+The web build uses Expo Router's `server` output, as Expo's template does, so it needs a Node.js or EAS host. For plain static files, set `web.output` to `"static"` in `app.json`.
 
-## 🚢 Publishing your package
+## 🏪 Building for the stores
 
-1. Reserve the npm name once from your machine: `npm run npm:publish:local`. It publishes a `0.0.0` placeholder.
-2. Link npm Trusted Publishing to your repo's release workflow: `npm run npm:trust`.
-3. Release through Git Flow: `npm run gf:release:start -- <version>`, `npm run changeset:version`, `npm run gf:release:publish`, `npm run gf:release:finish`, then `npm run git:tag:version -- --push`. The `v*` tag publishes to npm with provenance and creates the GitHub Release.
-4. Mark the placeholder as deprecated: `npm run npm:deprecate:reservation`.
+Builds run on Expo's cloud service, [EAS](https://docs.expo.dev/build/introduction/), and need a free Expo account.
 
-## ⚙️ GitHub settings for your new repo
+```bash
+npm run eas -- login
+npm run eas -- init
+npm run eas -- build --profile preview --platform android
+npm run eas -- submit --platform ios
+```
 
-These live in GitHub, not in git:
+`eas init` prints a project id. Because the config is dynamic, add it to `app.json` yourself, under `expo.extra.eas.projectId`.
 
-- [ ] Protect `main` and `develop`, with the `ci` check required
-- [ ] Turn on GitHub Pages from `/docs` on `main`, if you want the API docs online
-- [ ] Set the description, topics and homepage
-- [ ] Turn on Discussions, if you want the discussion forms
-- [ ] Sync the labels: `npm run gh:label:sync`
-
-## 🙋 Help
-
-- [How-to guides](.github/HOW-TO.md)
-- [Support](.github/SUPPORT.md)
-- [Security policy](.github/SECURITY.md)
-- [API docs](https://itsaorg.github.io/ts-blueprint/)
+| Profile       | Use it for                                                                                   |
+| :------------ | :------------------------------------------------------------------------------------------- |
+| `development` | A debug build with your native modules. Run `npm run expo:install -- expo-dev-client` first. |
+| `preview`     | A build to share with testers.                                                               |
+| `production`  | A store build. EAS raises the build number each time.                                        |
 
 ## 🤝 Contributing
 
-See [CONTRIBUTING](.github/CONTRIBUTING.md).
+See [CONTRIBUTING.md](https://github.com/itsaorg/expo-blueprint/blob/main/.github/CONTRIBUTING.md). `npm run blueprint:verify` creates an app from each template and runs its full check.
 
 ## 📄 License
 
-[Apache-2.0](LICENSE). Please follow the [Code of Conduct](.github/CODE_OF_CONDUCT.md) and cite it with [CITATION.cff](.github/CITATION.cff).
+[Apache-2.0](LICENSE). The app's structure and images come from Expo's default template, under the MIT license in [NOTICE](NOTICE).

@@ -4,11 +4,11 @@
  * 🔄 Vitest watch
  * ---------------------------------------------------------------
  * Starts Vitest in watch mode so tests re-run as you edit. This
- * is the default `npm run vitest` entry for local development.
+ * is the default `npm run vitest:watch` entry for local development.
  * Uses `configs/vitest.config.ts`. Stop with Ctrl+C when done.
  *
  * HOW TO RUN:
- *   npm run vitest
+ *   npm run vitest:watch
  *   node .devenv/deps/vitest/watch.mjs
  *
  * ---------------------------------------------------------------
@@ -24,7 +24,7 @@
  *
  * @example
  * // Keep tests re-running while you code:
- * //   npm run vitest
+ * //   npm run vitest:watch
  */
 
 import { forwardedArgs, runTool } from "../../lib/tool-lib.mjs";

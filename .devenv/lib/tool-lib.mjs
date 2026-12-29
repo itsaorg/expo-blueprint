@@ -333,7 +333,7 @@ export function runTool(options) {
 }
 
 /**
- * Runs an npm package script (for orchestration like `check` / `tsc:build`).
+ * Runs an npm package script (for orchestration like `check`).
  *
  * @param {string} script - Script name (e.g. `vitest:run`).
  * @param {string[]} [args] - Extra args after `--`.

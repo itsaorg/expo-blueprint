@@ -1,9 +1,22 @@
 {
-  "extends": "./configs/tsconfig.json",
+  "extends": "expo/tsconfig.base",
   "compilerOptions": {
-    "rootDir": "src",
-    "outDir": "dist"
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noEmit": true,
+    "resolveJsonModule": true,
+    "types": ["expo/types", "node"],
+    "paths": {
+      "@/assets/*": ["./assets/*"],
+      "@/*": ["./src/*"]
+    }
   },
-  "include": ["src/**/*.ts"],
-  "exclude": ["dist", "node_modules"]
+  "include": [
+    "app.config.ts",
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "tests/app/**/*.tsx",
+    ".expo/types/**/*.ts"
+  ],
+  "exclude": ["node_modules", "dist", "ios", "android"]
 }

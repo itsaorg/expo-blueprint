@@ -3,9 +3,9 @@
 /** ==============================================================
  * 🚀 npm release
  * ---------------------------------------------------------------
- * Local/CI release helper: run `tsc:build`, then hand off to
- * `npm:publish:worker` (publish-if-missing). Stops on the first
- * non-zero exit. Does not bump versions — use changesets for that.
+ * Local/CI release helper: hands off to `npm:publish:worker`
+ * (publish-if-missing). The init CLI in `cli/` needs no build.
+ * Does not bump versions — use changesets for that.
  *
  * HOW TO RUN:
  *   npm run npm:release
@@ -18,12 +18,12 @@
  * ============================================================== */
 
 /**
- * npm script `npm:release` — `tsc:build` then `npm:publish:worker`.
+ * npm script `npm:release` — runs `npm:publish:worker`.
  *
  * @module npm-release
  *
  * @example
- * // Build + publish-if-missing:
+ * // Publish-if-missing:
  * //   npm run npm:release
  */
 
@@ -39,16 +39,8 @@ import {
 const { name, version } = readPackageIdentity();
 boxBanner(`▶️  npm:release — ${name}@${version}`);
 
-logGo("tsc:build");
-let code = runNpmScript("tsc:build");
-if (code !== 0) {
-  logError("npm:release failed at tsc:build");
-  process.exitCode = code;
-  process.exit(code);
-}
-
 logGo("npm:publish:worker");
-code = runNpmScript("npm:publish:worker");
+const code = runNpmScript("npm:publish:worker");
 if (code !== 0) {
   logError("npm:release failed at npm:publish:worker");
   process.exitCode = code;

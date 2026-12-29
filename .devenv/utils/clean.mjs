@@ -6,7 +6,7 @@
  * Deletes one file or folder under the repository root. Pass
  * `--recursive` to remove a directory tree. Always refuses the
  * repo root itself and anything under `.git` (safety guard).
- * Used by `tsc:build` via `clean:dist` before emit.
+ * Used by the `clean:*` scripts.
  *
  * HOW TO RUN:
  *   npm run clean:dist

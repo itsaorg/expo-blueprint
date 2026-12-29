@@ -6,12 +6,18 @@
     "name": "Astitv Singh",
     "url": "https://github.com/itsaorg"
   },
-  "keywords": [],
+  "keywords": [
+    "expo",
+    "react-native",
+    "expo-router",
+    "eas",
+    "typescript",
+    "blueprint",
+    "template"
+  ],
   "license": "Apache-2.0",
   "type": "module",
-  "sideEffects": false,
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "main": "expo-router/entry",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/itsaorg/expo-blueprint.git"
@@ -22,28 +28,25 @@
     "node": ">=26.0.0 <27.0.0"
   },
   "files": [
-    "dist/",
+    "cli/",
     "package.json",
-    "CHANGELOG.md",
-    "NOTICE",
+    "README.md",
     "LICENSE",
-    "README.md"
+    "NOTICE",
+    "CHANGELOG.md"
   ],
   "publishConfig": {
     "access": "public"
-  },
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
-    }
   },
   "scripts": {
     "prepare": "node .devenv/prepare.mjs",
     "husky:prepare": "node .devenv/deps/husky/prepare.mjs",
     "tsc:typecheck": "node .devenv/deps/tsc/typecheck.mjs",
-    "tsc:emit": "node .devenv/deps/tsc/emit.mjs",
-    "tsc:build": "node .devenv/deps/tsc/build.mjs",
+    "start": "npm run expo:start --",
+    "android": "npm run expo:start -- --android",
+    "ios": "npm run expo:start -- --ios",
+    "web": "npm run expo:start -- --web",
+    "build": "npm run expo:export --",
     "format": "npm run format:check && npm run format:fix",
     "format:fix": "npm run prettier:write && npm run eslint:fix",
     "format:write": "npm run prettier:write && npm run eslint:fix && npm run layout:check",
@@ -53,14 +56,25 @@
     "eslint:lint": "node .devenv/deps/eslint/lint.mjs",
     "eslint:fix": "node .devenv/deps/eslint/fix.mjs",
     "layout:check": "node .devenv/deps/layout/check.mjs",
-    "vitest": "node .devenv/deps/vitest/watch.mjs",
+    "expo:start": "node .devenv/deps/expo/start.mjs",
+    "expo:export": "node .devenv/deps/expo/export.mjs",
+    "expo:install": "node .devenv/deps/expo/install.mjs",
+    "expo:prebuild": "node .devenv/deps/expo/prebuild.mjs",
+    "expo:config": "node .devenv/deps/expo/config.mjs",
+    "expo:doctor": "node .devenv/deps/expo/doctor.mjs",
+    "expo:serve": "node .devenv/deps/expo/serve.mjs",
+    "eas": "node .devenv/deps/eas/run.mjs",
+    "vitest:watch": "node .devenv/deps/vitest/watch.mjs",
     "vitest:run": "node .devenv/deps/vitest/run.mjs",
     "vitest:coverage": "node .devenv/deps/vitest/coverage.mjs",
     "vitest:verbose": "node .devenv/deps/vitest/verbose.mjs",
+    "jest:run": "node .devenv/deps/jest/run.mjs",
+    "jest:watch": "node .devenv/deps/jest/watch.mjs",
     "check": "node .devenv/deps/check/run.mjs",
-    "cli:export": "node .devenv/tools/cli/export.mjs",
-    "commitlint": "node .devenv/deps/commitlint/lint.mjs",
-    "lint-staged": "node .devenv/deps/lint-staged/run.mjs",
+    "docker:ci:linux": "node .devenv/tools/docker/ci-linux.mjs",
+    "blueprint:verify": "node .devenv/tools/blueprint/verify.mjs",
+    "commitlint:lint": "node .devenv/deps/commitlint/lint.mjs",
+    "lint-staged:run": "node .devenv/deps/lint-staged/run.mjs",
     "clean:dist": "node .devenv/utils/clean.mjs --path dist --recursive",
     "clean:coverage": "node .devenv/utils/clean.mjs --path coverage --recursive",
     "clean:docs": "node .devenv/utils/clean.mjs --path docs --recursive",
@@ -80,7 +94,6 @@
     "npm:list-published-versions": "node .devenv/tools/npm/listPublishedVersions.mjs",
     "npm:max-semver": "node .devenv/tools/npm/maxSemver.mjs",
     "npm:resolve-publish-dist-tag": "node .devenv/tools/npm/resolvePublishDistTag.mjs",
-    "prepublishOnly": "npm run tsc:build",
     "setup": "node .devenv/setup.mjs",
     "git:setup": "node .devenv/tools/git/setup.mjs",
     "git:commit": "node .devenv/tools/git/commit.mjs",
@@ -135,24 +148,91 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "^10.0.1",
+    "@jest/globals": "~30.5.2",
+    "@react-native/jest-preset": "^0.88.2",
+    "@testing-library/react-native": "^14.2.0",
     "@types/node": "^26.6.12",
+    "@types/react": "~19.3.0",
     "@vitest/coverage-v8": "^5.0.3",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "husky": "^9.1.7",
+    "jest": "~30.5.2",
+    "jest-expo": "~58.0.18",
     "lint-staged": "^17.7.0",
     "prettier": "^3.10.3",
+    "test-renderer": "^1.3.4",
     "typedoc": "^0.28.20",
-    "typescript": "^5.9.3",
+    "typescript": "~6.0.3",
     "typescript-eslint": "^8.76.0",
     "vitest": "^5.0.3"
   },
   "overrides": {
-    "minimatch": "^11.0.1"
+    "typedoc": {
+      "minimatch": "^11.0.1"
+    }
   },
   "lint-staged": {
-    "*.{ts,js,mjs,cjs,json,md,yml,yaml}": "prettier --config configs/.prettierrc.json --ignore-path configs/prettierignore --write",
-    "*.ts": "eslint --config configs/eslint.config.js --fix"
+    "*.{ts,tsx,js,mjs,cjs,json,md,yml,yaml}": "prettier --config configs/.prettierrc.json --ignore-path configs/prettierignore --write",
+    "*.{ts,tsx}": "eslint --config configs/eslint.config.js --fix"
+  },
+  "bin": {
+    "expo-blueprint": "cli/main.js"
+  },
+  "blueprint": {
+    "private": true,
+    "options": [
+      {
+        "name": "template",
+        "question": "Tab navigation or a blank screen?",
+        "choices": [
+          "tabs",
+          "blank"
+        ],
+        "default": "tabs",
+        "remove": {
+          "tabs": [
+            ".devenv/tools/blueprint/",
+            ".github/workflows/blueprint.yml"
+          ],
+          "blank": [
+            ".devenv/tools/blueprint/",
+            ".github/workflows/blueprint.yml",
+            "assets/images/tabIcons/",
+            "src/app/explore.tsx",
+            "src/components/app-tabs.tsx",
+            "src/components/app-tabs.web.tsx",
+            "src/components/collapsible.tsx",
+            "src/components/external-link.tsx",
+            "src/components/hint-row.tsx",
+            "tests/app/explore.test.tsx"
+          ]
+        }
+      }
+    ]
+  },
+  "dependencies": {
+    "expo": "~58.1.5",
+    "expo-constants": "~58.0.16",
+    "expo-font": "~58.0.12",
+    "expo-image": "~58.0.19",
+    "expo-linking": "~58.0.18",
+    "expo-router": "~58.1.2",
+    "expo-splash-screen": "~58.0.16",
+    "expo-status-bar": "~58.0.6",
+    "expo-symbols": "~58.0.5",
+    "expo-system-ui": "~58.0.7",
+    "expo-web-browser": "~58.1.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "react-native": "^0.88.2",
+    "react-native-gesture-handler": "~3.3.0",
+    "react-native-reanimated": "^4.7.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.31.0",
+    "react-native-web": "^0.21.4",
+    "react-native-worklets": "^0.13.3"
   }
 }

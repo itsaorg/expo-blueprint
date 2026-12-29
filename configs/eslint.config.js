@@ -1,7 +1,7 @@
 /** ==============================================================
  * 🧹 ESLint config
  * ---------------------------------------------------------------
- * Flat config for TypeScript, JavaScript, and Prettier.
+ * Flat config for TypeScript, React hooks, JavaScript, and Prettier.
  *
  * HOW TO RUN:
  *   npm run eslint:lint
@@ -16,11 +16,13 @@ import { fileURLToPath } from "node:url";
 import eslint from "@eslint/js";
 import tseslint from "typescript-eslint";
 import prettier from "eslint-plugin-prettier";
+import reactHooks from "eslint-plugin-react-hooks";
 import prettierConfig from "./.prettierrc.json" with { type: "json" };
 
 export default tseslint.config(
   eslint.configs.recommended,
   ...tseslint.configs.strictTypeChecked,
+  reactHooks.configs.flat.recommended,
   {
     languageOptions: {
       parserOptions: {
@@ -31,6 +33,8 @@ export default tseslint.config(
     plugins: { prettier },
     rules: {
       "prettier/prettier": ["error", prettierConfig],
+      // Metro bundles images through require().
+      "@typescript-eslint/no-require-imports": ["error", { allow: ["\\.(png|jpg|webp|ttf|otf)$"] }],
     },
   },
   {
@@ -44,5 +48,18 @@ export default tseslint.config(
       },
     },
   },
-  { ignores: ["dist/**", "coverage/**", "docs/**", "node_modules/**"] },
+  {
+    ignores: [
+      ".blueprint/**",
+      ".expo/**",
+      "android/**",
+      "cli/**",
+      "coverage/**",
+      "dist/**",
+      "docs/**",
+      "expo-env.d.ts",
+      "ios/**",
+      "node_modules/**",
+    ],
+  },
 );

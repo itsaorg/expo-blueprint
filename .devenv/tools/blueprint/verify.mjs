@@ -70,6 +70,7 @@ function exec(command, commandArgs, cwd) {
       GIT_AUTHOR_EMAIL: "verify@example.com",
       GIT_COMMITTER_NAME: "Blueprint Verify",
       GIT_COMMITTER_EMAIL: "verify@example.com",
+      MAESTRO_CLI_NO_ANALYTICS: "1",
     },
   });
   if (result.status !== 0) {

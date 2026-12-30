@@ -8,8 +8,8 @@
  * newest published (latest). Read-only. With `--strict` it exits
  * non-zero when anything is behind that Dependabot would open a
  * pull request for, so a release never puts stale dependencies on
- * `main` (the branch a GitHub template copies into a new repo). A
- * major bump that `.github/dependabot.yml` ignores does not count.
+ * `main` (the branch a GitHub template copies into a new repo). An
+ * update that `.github/dependabot.yml` ignores does not count.
  *
  * HOW TO RUN:
  *   npm run npm:deps:outdated
@@ -40,6 +40,7 @@ import {
   logOk,
   repoRoot,
 } from "../../../lib/tool-lib.mjs";
+import { needsUpdate, readIgnoreRules } from "./lib/dependabot-ignore.mjs";
 
 const strict = forwardedArgs().includes("--strict");
 
@@ -64,30 +65,13 @@ function readOutdated() {
 }
 
 /**
- * Names whose major bumps `.github/dependabot.yml` ignores. Dependabot opens
- * no pull request for those, so a major-only lag on them is not debt.
+ * Reads the ignore rules from `.github/dependabot.yml`.
  *
- * @returns {Set<string>}
+ * @returns {import("./lib/dependabot-ignore.mjs").IgnoreRule[]} No rules when the file is missing.
  */
-function readIgnoredMajors() {
+function readRules() {
   const file = path.join(repoRoot, ".github", "dependabot.yml");
-  if (!existsSync(file)) {
-    return new Set();
-  }
-  const names = new Set();
-  let pending = null;
-  for (const line of readFileSync(file, "utf8").split(/\r?\n/)) {
-    const name = line.match(/^\s*-\s*dependency-name:\s*["']?([^"'\s#]+)["']?/);
-    if (name) {
-      pending = name[1];
-      continue;
-    }
-    if (pending && /^\s*update-types:.*version-update:semver-major/.test(line)) {
-      names.add(pending);
-      pending = null;
-    }
-  }
-  return names;
+  return existsSync(file) ? readIgnoreRules(readFileSync(file, "utf8")) : [];
 }
 
 boxBanner("🔎 npm:deps:outdated");
@@ -113,14 +97,14 @@ for (const [name, info] of rows.sort(([a], [b]) => a.localeCompare(b))) {
 }
 logInfo(`${rows.length} behind. npm run npm:deps:update moves them inside their majors.`);
 if (strict) {
-  const ignored = readIgnoredMajors();
-  const debt = rows.filter(([name, info]) => info.current !== info.wanted || !ignored.has(name));
+  const rules = readRules();
+  const debt = rows.filter(([name, info]) => needsUpdate(rules, name, info));
   if (debt.length > 0) {
     logError(
       `--strict: Dependabot would open pull requests for ${debt.map(([name]) => name).join(", ")}`,
     );
     process.exit(1);
   }
-  logOk("--strict: only majors that .github/dependabot.yml ignores are behind");
+  logOk("--strict: only updates that .github/dependabot.yml ignores are behind");
 }
 boxDone("npm:deps:outdated");

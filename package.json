@@ -1,7 +1,7 @@
 {
   "name": "@itsaorg/expo-blueprint",
   "description": "Expo blueprint for iOS, Android and web: Expo Router, strict TypeScript, EAS build profiles and tests, with the ts-blueprint toolchain and an init CLI",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": {
     "name": "Astitv Singh",
     "url": "https://github.com/itsaorg"
@@ -162,12 +162,12 @@
     "husky": "^9.1.7",
     "jest": "~30.5.2",
     "jest-expo": "~58.0.18",
-    "lint-staged": "^17.7.0",
+    "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
     "test-renderer": "^1.3.4",
     "typedoc": "^0.28.20",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.76.0",
+    "typescript-eslint": "^8.79.0",
     "vitest": "^5.0.3"
   },
   "overrides": {

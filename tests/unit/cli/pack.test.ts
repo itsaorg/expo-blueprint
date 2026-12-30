@@ -7,7 +7,7 @@ import { expect, it } from "vitest";
 
 const root = fileURLToPath(new URL("../../..", import.meta.url));
 
-// `vk npm:pack:smoke` does not fit here: `main` is Expo Router's entry, which is not in the package.
+// `vk npm:pack:smoke` finds missing files. This also finds app files that do not belong in the package.
 it("puts only the init CLI in the npm package", { timeout: 60_000 }, () => {
   const output = execSync("npm pack --dry-run --json --ignore-scripts", {
     cwd: root,

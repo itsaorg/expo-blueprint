@@ -86,7 +86,7 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "^10.0.1",
-    "@itsaorg/vishwakarma": "^0.3.0",
+    "@itsaorg/vishwakarma": "^0.3.1",
     "@jest/globals": "~30.5.2",
     "@react-native/jest-preset": "0.88.2",
     "@testing-library/react-native": "^14.2.0",

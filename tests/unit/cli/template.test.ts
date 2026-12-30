@@ -57,7 +57,9 @@ describe.each(["tabs", "blank"])("init --template %s", (template) => {
     for (const file of [
       ".blueprint",
       ".devenv/tools/blueprint",
+      ".github/workflows/android.yml",
       ".github/workflows/blueprint.yml",
+      ".github/workflows/ios.yml",
       "cli",
       "tests/unit/cli",
     ]) {

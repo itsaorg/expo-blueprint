@@ -8,7 +8,7 @@ import ExploreScreen from "@/app/explore";
 
 it("opens and closes a section", async () => {
   await render(<ExploreScreen />);
-  const heading = screen.getByRole("button", { name: /File-based routing/ });
+  const heading = screen.getByRole("button", { name: "File-based routing" });
   expect(screen.queryByText("Read about Expo Router")).toBeNull();
 
   await fireEvent.press(heading);

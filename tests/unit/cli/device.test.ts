@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-import { pickSimulator } from "../../../.devenv/tools/blueprint/lib/device.mjs";
+import { pickSimulator } from "../../../scripts/blueprint/lib/device.mjs";
 import { appIdentity } from "../../../app.config";
 
 const read = (file: string) => readFileSync(new URL(`../../../${file}`, import.meta.url), "utf8");
@@ -13,9 +13,9 @@ describe.each([
   ["tabs", ["src/app/index.tsx", "src/app/explore.tsx", "src/components/app-tabs.tsx"]],
   ["blank", [".blueprint/template/blank/src/app/index.tsx"]],
 ])("the %s device flow", (template, screens) => {
-  const flow = read(`.devenv/tools/blueprint/flows/${template}.yaml`);
+  const flow = read(`scripts/blueprint/flows/${template}.yaml`);
 
-  it("opens the app that blueprint:verify creates", () => {
+  it("opens the app that verify.mjs creates", () => {
     const { bundleId } = appIdentity("@acme/field-notes", "https://github.com/acme/field-notes");
     expect(flow).toContain(`appId: ${bundleId}\n`);
   });

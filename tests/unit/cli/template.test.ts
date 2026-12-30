@@ -56,7 +56,8 @@ describe.each(["tabs", "blank"])("init --template %s", (template) => {
     }
     for (const file of [
       ".blueprint",
-      ".devenv/tools/blueprint",
+      ".devenv",
+      "scripts/blueprint",
       ".github/workflows/android.yml",
       ".github/workflows/blueprint.yml",
       ".github/workflows/ios.yml",
@@ -65,6 +66,18 @@ describe.each(["tabs", "blank"])("init --template %s", (template) => {
     ]) {
       expect(has(file), file).toBe(false);
     }
+  });
+
+  it("sets up vk under the app's own name", () => {
+    expect(JSON.parse(read(".vishwakarma/vk.json"))).toMatchObject({ name: "field-notes" });
+    expect(read(".husky/pre-commit")).toContain("vk hook run pre-commit");
+  });
+
+  it("lists only scripts whose file it has", () => {
+    const { scripts } = JSON.parse(read("package.json")) as { scripts: Record<string, string> };
+    const files = Object.values(scripts).flatMap((script) => script.match(/\S+\.mjs\b/g) ?? []);
+    expect(files.length).toBeGreaterThan(0);
+    expect(files.filter((file) => !has(file))).toEqual([]);
   });
 
   it("has the screens of the chosen template", () => {

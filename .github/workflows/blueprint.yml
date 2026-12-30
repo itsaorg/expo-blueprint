@@ -27,4 +27,4 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
-      - run: npm run blueprint:verify -- ${{ matrix.template }}
+      - run: node scripts/blueprint/verify.mjs ${{ matrix.template }}

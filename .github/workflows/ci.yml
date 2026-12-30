@@ -32,7 +32,10 @@ jobs:
       - uses: actions/checkout@v7
       # 🧰 setup: Node from .nvmrc + npm clean-install
       - uses: ./.github/actions/setup
-      # ✅ check: full CI gate via package.scripts → .devenv
+      # ✅ check: full CI gate via vk check, with the steps in .vishwakarma/vk.json
       - run: npm run check
-      # 📦 pack smoke: the npm package holds the init CLI only (skipped in an app)
-      - run: npm run npm:pack:smoke
+      # 🔎 config: .vishwakarma/vk.json must match the schema of vk
+      - run: npm run vk -- config validate --json
+      # 📦 pack smoke: only the template is an npm package (it ships cli/); apps skip this
+      - if: ${{ hashFiles('cli/main.js') != '' }}
+        run: npm run vk -- npm:pack:smoke

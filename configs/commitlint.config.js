@@ -4,7 +4,7 @@
  * Conventional Commits rules for commit messages.
  *
  * HOW TO RUN:
- *   npm run commitlint:lint
+ *   npm run commitlint
  *
  * ---------------------------------------------------------------
  * Copyright 2025-2026 © Astitv Singh <https://github.com/astitvsingh>.

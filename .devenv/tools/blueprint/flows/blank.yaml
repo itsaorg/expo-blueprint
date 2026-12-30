@@ -1,0 +1,8 @@
+# Opens a new `blank` app. Texts are regular expressions.
+appId: com.acme.fieldnotes
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "Edit src/app/index\\.tsx to start your app\\."
+    timeout: 90000
+- takeScreenshot: blank-home

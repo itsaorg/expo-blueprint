@@ -1,8 +1,63 @@
 # @itsaorg/expo-blueprint
 
+## 0.1.1
+
+### 🩹 Patch Changes
+
+- d876647: 🐛 Dependabot leaves the packages that Expo pins alone
+
+  - [🔧 Changed](#-changed)
+  - [🐛 Fixed](#-fixed)
+  - [📌 Good to know](#-good-to-know)
+  - [🔁 How it works](#-how-it-works)
+
+  #### 🔧 Changed
+  - 📌 `package.json` uses the exact versions that Expo asks for, so `npm run npm:deps:update` does not move them.
+  - 🚦 The release gate reads the same rules as Dependabot.
+
+  #### 🐛 Fixed
+  - 🤖 New apps get no Dependabot pull requests for React, React Native and Expo package versions that the SDK does not support.
+
+  #### 📌 Good to know
+  - 🔒 Security updates still arrive.
+  - ⬆️ Move the pinned packages with `npm run expo:install -- --fix`.
+
+  #### 🔁 How it works
+
+  ```mermaid
+  flowchart LR
+      N["📦 New version on npm"] --> Q{"Pinned by Expo?"}
+      Q -->|yes| E["⬆️ npm run expo:install -- --fix"]
+      Q -->|no| D["🤖 Dependabot pull request"]
+  ```
+
+- 2b09b56: 📱 Every release is opened on Android and iOS first
+
+  - [✨ Added](#-added)
+  - [🐛 Fixed](#-fixed-1)
+  - [🔁 How it works](#-how-it-works-1)
+
+  #### ✨ Added
+  - 🤖 CI builds a new app from each template, opens it on an Android emulator and uses its screens, on every pull request.
+  - 🍎 Before a release, it does the same on an iOS simulator.
+
+  #### 🐛 Fixed
+  - 🔊 In the `tabs` template, VoiceOver on iOS reads the headings on the Explore screen without the name of the arrow icon.
+
+  #### 🔁 How it works
+
+  ```mermaid
+  flowchart LR
+      I["🧬 init: tabs and blank"] --> B["🏗️ Release build"]
+      B --> A["🤖 Android emulator"]
+      B --> S["🍎 iOS simulator"]
+      A --> M["👆 Maestro uses the screens"]
+      S --> M
+  ```
+
 ## 0.1.0
 
-### Minor Changes
+### ✨ Minor Changes
 
 - b6990ca: 📱 First release of the Expo blueprint
 

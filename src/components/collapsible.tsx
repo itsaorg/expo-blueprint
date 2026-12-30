@@ -19,6 +19,8 @@ export function Collapsible({ children, title }: PropsWithChildren<{ title: stri
     <ThemedView>
       <Pressable
         accessibilityRole="button"
+        // Without this, iOS also reads the arrow's name: "Forward, …".
+        accessibilityLabel={title}
         aria-expanded={open}
         style={styles.heading}
         onPress={() => {

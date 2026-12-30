@@ -1,7 +1,7 @@
 {
   "name": "@itsaorg/expo-blueprint",
   "description": "Expo blueprint for iOS, Android and web: Expo Router, strict TypeScript, EAS build profiles and tests, with the ts-blueprint toolchain and an init CLI",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "author": {
     "name": "Astitv Singh",
     "url": "https://github.com/itsaorg"

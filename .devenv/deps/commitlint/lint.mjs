@@ -9,7 +9,7 @@
  * `--edit` / `--from` flags for local checks.
  *
  * HOW TO RUN:
- *   npm run commitlint
+ *   npm run commitlint:lint
  *   node .devenv/deps/commitlint/lint.mjs --edit .git/COMMIT_EDITMSG
  *
  * ---------------------------------------------------------------

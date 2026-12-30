@@ -1,0 +1,30 @@
+# =============================================================================
+# 🧬 Blueprint — create an app from each template and run its full check
+# =============================================================================
+# 📌 Purpose: prove that what `npx @itsaorg/expo-blueprint init` creates
+#    installs and passes `npm run check`. New apps do not get this file.
+# =============================================================================
+
+name: blueprint
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        template: [tabs, blank]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: npm run blueprint:verify -- ${{ matrix.template }}

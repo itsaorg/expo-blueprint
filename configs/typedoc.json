@@ -1,5 +1,5 @@
 {
-  "name": "@itsaorg/ts-blueprint",
-  "entryPoints": ["../src/index.ts"],
+  "name": "expo-blueprint",
+  "entryPoints": ["../app.config.ts", "../src/constants/theme.ts"],
   "out": "../docs"
 }

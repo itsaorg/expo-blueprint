@@ -9,7 +9,7 @@
  * safe to run manually before committing.
  *
  * HOW TO RUN:
- *   npm run lint-staged
+ *   npm run lint-staged:run
  *   node .devenv/deps/lint-staged/run.mjs
  *
  * ---------------------------------------------------------------
@@ -25,12 +25,13 @@
  *
  * @example
  * // Apply staged-file formatters before commit:
- * //   npm run lint-staged
+ * //   npm run lint-staged:run
  */
 
 import { forwardedArgs, runTool } from "../../lib/tool-lib.mjs";
 
-const args = [].concat(forwardedArgs());
+// Short batches: Windows limits a command line to 8191 characters.
+const args = ["--relative", "--max-arg-length", "6000"].concat(forwardedArgs());
 process.exitCode = runTool({
   label: "lint-staged",
   bin: "lint-staged",

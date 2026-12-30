@@ -324,7 +324,7 @@ Two workflows open a new app from each template on a device. They build a releas
 | Workflow      | Device           | When it runs                                                                         |
 | :------------ | :--------------- | :----------------------------------------------------------------------------------- |
 | `android.yml` | Android emulator | Every pull request into `develop` or `main`                                          |
-| `ios.yml`     | iOS simulator    | Pull requests into `main`, so before each release, and pushes that change this check |
+| `ios.yml`     | iOS simulator    | Pull requests from `release/*` into `main`. Optional for `develop`: start it by hand |
 
 Each run keeps its screenshots as an artifact for 14 days. On macOS or Linux, run one with `npm run blueprint:verify -- tabs --device=ios` or `--device=android`. Android needs a running emulator.
 

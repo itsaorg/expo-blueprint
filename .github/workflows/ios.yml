@@ -4,8 +4,9 @@
 # 📌 Purpose: prove that what `npx @itsaorg/expo-blueprint init` creates
 #    builds as a release app, starts, and shows its screens. New apps do not
 #    get this file.
-# 🐢 Mac runners can take long to start, so this runs before releases (pull
-#    requests into main), and when a topic branch changes the check itself.
+# 🐢 Mac runners can take long to start, so this runs in the release flow only:
+#    on a pull request from release/* into main. For develop it is optional;
+#    start it by hand.
 # =============================================================================
 
 name: ios
@@ -13,11 +14,6 @@ name: ios
 on:
   pull_request:
     branches: [main]
-  push:
-    branches-ignore: [main, develop]
-    paths:
-      - .github/workflows/ios.yml
-      - .devenv/tools/blueprint/**
   workflow_dispatch:
 
 permissions:
@@ -29,6 +25,7 @@ concurrency:
 
 jobs:
   open:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.head_ref, 'release/')
     # Expo SDK 58 needs Xcode 26.4 or newer
     runs-on: macos-26
     timeout-minutes: 75

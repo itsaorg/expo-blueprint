@@ -21,12 +21,7 @@ export default defineConfig({
   root,
   test: {
     pool: "vmForks",
-    include: [
-      "tests/unit/**/*.test.ts",
-      "tests/integration/**/*.test.ts",
-      "tests/devenv/**/*.test.ts",
-      "tests/devenv/**/*.test.mjs",
-    ],
+    include: ["tests/unit/**/*.test.ts", "tests/integration/**/*.test.ts"],
     coverage: {
       provider: "v8",
       reporter: ["text", "html"],

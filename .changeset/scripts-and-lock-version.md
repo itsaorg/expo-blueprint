@@ -10,8 +10,8 @@
 #### 🐛 Fixed
 
 - 🧹 New apps no longer list `blueprint:verify`, a script of this repository whose file they do not get.
-- 🔒 `npm run changeset:version` puts the new version in `package-lock.json` too, so it always equals the one in `package.json`.
+- 🔒 A release puts the new version in `package-lock.json` too, so it always equals the one in `package.json`.
 
 #### 📌 Good to know
 
-- 🧪 In this repository, check the templates with `node .devenv/tools/blueprint/verify.mjs`.
+- 🧪 In this repository, check the templates with `node scripts/blueprint/verify.mjs`.

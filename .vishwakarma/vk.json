@@ -1,0 +1,27 @@
+{
+  "$schema": "https://raw.githubusercontent.com/itsaorg/vishwakarma/main/schema/vk.schema.json",
+  "name": "expo-blueprint",
+  "runtimes": {
+    "node": "26"
+  },
+  "tasks": {
+    "setup": ["npm run setup"],
+    "check": [
+      "npm run tsc:typecheck",
+      "npm run prettier:check",
+      "npm run eslint:lint",
+      "npm run layout:check",
+      "npm run vitest:run",
+      "npm run jest:run",
+      "npm run expo:export"
+    ],
+    "build": ["npm run expo:export"],
+    "test": ["npm run vitest:run", "npm run jest:run"],
+    "dev": ["npm run expo:start"]
+  },
+  "hooks": {
+    "pre-commit": ["npm run lint-staged", "npm run check"],
+    "commit-msg": ["npm run commitlint -- --edit"],
+    "pre-push": ["npm run check"]
+  }
+}

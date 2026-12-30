@@ -10,7 +10,7 @@
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-26-brightgreen.svg)](https://nodejs.org/)
 
-Start an app for iOS, Android and web with one command. It follows Expo's own `create-expo-app` template for SDK 58 (Expo Router, TypeScript, native tabs, light and dark themes) and adds EAS build profiles, component tests and the full [`@itsaorg/ts-blueprint`](https://github.com/itsaorg/ts-blueprint) toolchain: ESLint, Prettier, Vitest, Husky, Changesets, Git Flow scripts and CI.
+Start an app for iOS, Android and web with one command. It follows Expo's own `create-expo-app` template for SDK 58 (Expo Router, TypeScript, native tabs, light and dark themes) and adds EAS build profiles, component tests and the full [`@itsaorg/ts-blueprint`](https://github.com/itsaorg/ts-blueprint) toolchain: ESLint, Prettier, Vitest, Husky, Changesets, CI, and Git Flow with [`vk`](https://github.com/itsaorg/vishwakarma).
 
 ## 🗂️ Table Of Contents
 
@@ -32,9 +32,9 @@ Start an app for iOS, Android and web with one command. It follows Expo's own `c
 - Node.js 26 and npm
 - Git
 - A phone with [Expo Go](https://expo.dev/go), an Android emulator or an iOS simulator. The web version needs only a browser.
-- Git Flow AVH, if you want the branch scripts (`npm run gf:*`)
+- Git Flow AVH, if you want the branch commands (`vk gf:*`)
 
-On Windows, use Git Bash.
+`vk` comes with the project, so there is nothing else to install.
 
 ## 🚀 Quick start
 
@@ -88,6 +88,8 @@ You can run it again in the same folder. It skips files that already match and k
 | `eas.json`                      | The `development`, `preview` and `production` build profiles.            |
 | `tests/app/`                    | Component tests: Jest with `jest-expo` and React Native Testing Library. |
 | `tests/unit/`                   | Tests for plain TypeScript, with Vitest.                                 |
+| `.vishwakarma/vk.json`          | The config of `vk`: what `check` and the git hooks run.                  |
+| `scripts/`                      | The few scripts that `vk` does not have.                                 |
 
 Files ending in `.web.ts` or `.web.tsx` replace their neighbor in the web build.
 
@@ -109,16 +111,20 @@ To choose your own, set `name`, `slug`, `scheme`, `ios.bundleIdentifier` or `and
 
 ## ⌨️ Everyday commands
 
-| Command                                  | What it does                                                          |
-| :--------------------------------------- | :-------------------------------------------------------------------- |
-| `npm start`                              | Starts the dev server. `npm run android`, `ios` and `web` open one.   |
-| `npm run check`                          | Runs types, format, lint, layout, both test suites and all bundles.   |
-| `npm run jest:run`, `npm run vitest:run` | Runs the component tests or the unit tests.                           |
-| `npm run build -- --platform web`        | Bundles the web app into `dist/`. Without a platform, it bundles all. |
-| `npm run expo:serve`                     | Serves the web build from `dist/`.                                    |
-| `npm run expo:install -- expo-camera`    | Adds a package at the version this SDK supports.                      |
-| `npm run expo:doctor`                    | Looks for known problems, such as mismatched versions.                |
-| `npm run expo:prebuild`                  | Generates the native `ios/` and `android/` folders. Git ignores both. |
+| Command                                       | What it does                                                          |
+| :-------------------------------------------- | :-------------------------------------------------------------------- |
+| `npm start`                                   | Starts the dev server. `npm run android`, `ios` and `web` open one.   |
+| `npm run check`                               | Runs types, format, lint, layout, both test suites and all bundles.   |
+| `npm run jest:run`, `npm run vitest:run`      | Runs the component tests or the unit tests.                           |
+| `npm run build -- --platform web`             | Bundles the web app into `dist/`. Without a platform, it bundles all. |
+| `npm run expo:serve`                          | Serves the web build from `dist/`.                                    |
+| `npm run expo:install -- expo-camera`         | Adds a package at the version this SDK supports.                      |
+| `npm run expo:doctor`                         | Looks for known problems, such as mismatched versions.                |
+| `npm run expo:prebuild`                       | Generates the native `ios/` and `android/` folders. Git ignores both. |
+| `npm run vk -- gf:feature:start 12-add-login` | Starts a feature branch for issue 12.                                 |
+| `npm run vk -- doctor`                        | Checks your machine, with a fix for each problem.                     |
+
+`vk` also handles changesets, pull requests and releases; `npm run vk -- --help` lists it all. For a plain `vk`, install it once with `npm install --global @itsaorg/vishwakarma`: it hands over to the version your app pins.
 
 The web build uses Expo Router's `server` output, as Expo's template does, so it needs a Node.js or EAS host. For plain static files, set `web.output` to `"static"` in `app.json`.
 
@@ -143,7 +149,7 @@ npm run eas -- submit --platform ios
 
 ## 🤝 Contributing
 
-See [CONTRIBUTING.md](https://github.com/itsaorg/expo-blueprint/blob/main/.github/CONTRIBUTING.md). `node .devenv/tools/blueprint/verify.mjs` creates an app from each template and runs its full check. CI also opens both apps on an Android emulator, and on an iOS simulator before a release.
+See [CONTRIBUTING.md](https://github.com/itsaorg/expo-blueprint/blob/main/.github/CONTRIBUTING.md). `node scripts/blueprint/verify.mjs` creates an app from each template and runs its full check. CI also opens both apps on an Android emulator, and on an iOS simulator before a release.
 
 ## 📄 License
 

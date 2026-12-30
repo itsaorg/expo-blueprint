@@ -144,6 +144,9 @@ export async function openApp(platform, template, app, screenshots, exec) {
   /** @type {string[]} */
   let device = [];
   if (platform === "android") {
+    // A slow emulator shows "System UI isn't responding" over the app. A crash of
+    // the app itself still fails the flow, because its texts are then missing.
+    exec("adb", ["shell", "settings", "put", "global", "hide_error_dialogs", "1"], app);
     exec("adb", ["install", "-r", APK], app);
   } else {
     const list = execFileSync("xcrun", ["simctl", "list", "devices", "available", "--json"]);

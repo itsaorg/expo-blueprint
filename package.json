@@ -196,11 +196,15 @@
         "remove": {
           "tabs": [
             ".devenv/tools/blueprint/",
-            ".github/workflows/blueprint.yml"
+            ".github/workflows/android.yml",
+            ".github/workflows/blueprint.yml",
+            ".github/workflows/ios.yml"
           ],
           "blank": [
             ".devenv/tools/blueprint/",
+            ".github/workflows/android.yml",
             ".github/workflows/blueprint.yml",
+            ".github/workflows/ios.yml",
             "assets/images/tabIcons/",
             "src/app/explore.tsx",
             "src/components/app-tabs.tsx",

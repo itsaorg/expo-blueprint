@@ -1,0 +1,51 @@
+# =============================================================================
+# 🍎 iOS — open a new app from each template on an iOS simulator
+# =============================================================================
+# 📌 Purpose: prove that what `npx @itsaorg/expo-blueprint init` creates
+#    builds as a release app, starts, and shows its screens. New apps do not
+#    get this file.
+# 🐢 Mac runners can take long to start, so this runs before releases (pull
+#    requests into main), and when a topic branch changes the check itself.
+# =============================================================================
+
+name: ios
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches-ignore: [main, develop]
+    paths:
+      - .github/workflows/ios.yml
+      - .devenv/tools/blueprint/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  open:
+    # Expo SDK 58 needs Xcode 26.4 or newer
+    runs-on: macos-26
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        template: [tabs, blank]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: npm run blueprint:verify -- ${{ matrix.template }} --device=ios --step=build
+      - run: npm run blueprint:verify -- ${{ matrix.template }} --device=ios --step=open
+        env:
+          MAESTRO_DRIVER_STARTUP_TIMEOUT: "300000"
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: ios-${{ matrix.template }}
+          path: dist/devices/
+          retention-days: 14

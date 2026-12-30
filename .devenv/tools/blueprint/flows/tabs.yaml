@@ -1,0 +1,17 @@
+# Opens a new `tabs` app and uses both tabs. Texts are regular expressions.
+appId: com.acme.fieldnotes
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "Your app runs on iOS, Android and web\\."
+    timeout: 90000
+- takeScreenshot: tabs-home
+- tapOn: "Explore"
+- extendedWaitUntil:
+    visible: "File-based routing"
+    timeout: 30000
+- tapOn: "File-based routing"
+- extendedWaitUntil:
+    visible: "Each file in src/app is a screen\\..*"
+    timeout: 30000
+- takeScreenshot: tabs-explore

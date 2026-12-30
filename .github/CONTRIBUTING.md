@@ -319,6 +319,15 @@ npm run vitest:coverage
 
 The init CLI in `cli/` is compiled in [ts-blueprint](https://github.com/itsaorg/ts-blueprint) and copied here with its `npm run cli:export`. Change it there, never here. The `blueprint` key in `package.json` declares the `--template` question and the files each answer leaves out; `.blueprint/template/<name>/` holds the files that replace the default ones. Check both templates with `npm run blueprint:verify`.
 
+Two workflows open a new app from each template on a device. They build a release app, install it, and use its screens with the [Maestro](https://maestro.dev) flows in `.devenv/tools/blueprint/flows/`. When you change a text on a template's screens, change its flow too.
+
+| Workflow      | Device           | When it runs                                                                         |
+| :------------ | :--------------- | :----------------------------------------------------------------------------------- |
+| `android.yml` | Android emulator | Every pull request into `develop` or `main`                                          |
+| `ios.yml`     | iOS simulator    | Pull requests into `main`, so before each release, and pushes that change this check |
+
+Each run keeps its screenshots as an artifact for 14 days. On macOS or Linux, run one with `npm run blueprint:verify -- tabs --device=ios` or `--device=android`. Android needs a running emulator.
+
 A template can ask its own init questions. It declares them in `package.json` under `blueprint.options`:
 
 ```json

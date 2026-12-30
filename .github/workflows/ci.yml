@@ -36,3 +36,6 @@ jobs:
       - run: npm run check
       # 🔎 config: .vishwakarma/vk.json must match the schema of vk
       - run: npm run vk -- config validate --json
+      # 📦 pack smoke: only the template is an npm package (it ships cli/); apps skip this
+      - if: ${{ hashFiles('cli/main.js') != '' }}
+        run: npm run vk -- npm:pack:smoke

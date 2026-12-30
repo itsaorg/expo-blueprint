@@ -17,6 +17,7 @@
 
 import { describe, expect, it } from "vitest";
 import { isPendingChangesetFile } from "../../.devenv/deps/changeset/pending.mjs";
+import { withLockVersion } from "../../.devenv/deps/changeset/version.mjs";
 import { labelFieldsMatch, normalizeLabelColor } from "../../.devenv/tools/gh/label/sync.mjs";
 import {
   injectClosesIssue,
@@ -387,5 +388,20 @@ describe("npm pack smoke assertions", () => {
       false,
     );
     expect(assertPackSmokePaths(["package.json", "cli/main.js", ".env"]).ok).toBe(false);
+  });
+});
+
+describe("withLockVersion", () => {
+  it("changes the project's version and no package's version", () => {
+    const text = JSON.stringify({
+      name: "app",
+      version: "0.1.0",
+      packages: { "": { version: "0.1.0" }, "node_modules/a": { version: "0.1.0" } },
+    });
+    expect(JSON.parse(withLockVersion(text, "0.1.1"))).toEqual({
+      name: "app",
+      version: "0.1.1",
+      packages: { "": { version: "0.1.1" }, "node_modules/a": { version: "0.1.0" } },
+    });
   });
 });

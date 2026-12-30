@@ -143,7 +143,7 @@ npm run eas -- submit --platform ios
 
 ## 🤝 Contributing
 
-See [CONTRIBUTING.md](https://github.com/itsaorg/expo-blueprint/blob/main/.github/CONTRIBUTING.md). `npm run blueprint:verify` creates an app from each template and runs its full check. CI also opens both apps on an Android emulator, and on an iOS simulator before a release.
+See [CONTRIBUTING.md](https://github.com/itsaorg/expo-blueprint/blob/main/.github/CONTRIBUTING.md). `node .devenv/tools/blueprint/verify.mjs` creates an app from each template and runs its full check. CI also opens both apps on an Android emulator, and on an iOS simulator before a release.
 
 ## 📄 License
 

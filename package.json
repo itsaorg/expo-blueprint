@@ -72,7 +72,6 @@
     "jest:watch": "node .devenv/deps/jest/watch.mjs",
     "check": "node .devenv/deps/check/run.mjs",
     "docker:ci:linux": "node .devenv/tools/docker/ci-linux.mjs",
-    "blueprint:verify": "node .devenv/tools/blueprint/verify.mjs",
     "commitlint:lint": "node .devenv/deps/commitlint/lint.mjs",
     "lint-staged:run": "node .devenv/deps/lint-staged/run.mjs",
     "clean:dist": "node .devenv/utils/clean.mjs --path dist --recursive",

@@ -11,12 +11,12 @@
  * The CLI does not copy this script into new apps.
  *
  * HOW TO RUN:
- *   npm run blueprint:verify                  (every template)
- *   npm run blueprint:verify -- blank
- *   npm run blueprint:verify -- tabs --keep   (leaves the app on disk)
- *   npm run blueprint:verify -- tabs --device=android
- *   npm run blueprint:verify -- tabs --device=ios
- *   npm run blueprint:verify -- tabs --device=android --step=build   (then --step=open)
+ *   node .devenv/tools/blueprint/verify.mjs                  (every template)
+ *   node .devenv/tools/blueprint/verify.mjs blank
+ *   node .devenv/tools/blueprint/verify.mjs tabs --keep   (leaves the app on disk)
+ *   node .devenv/tools/blueprint/verify.mjs tabs --device=android
+ *   node .devenv/tools/blueprint/verify.mjs tabs --device=ios
+ *   node .devenv/tools/blueprint/verify.mjs tabs --device=android --step=build   (then --step=open)
  *
  * @module blueprint-verify
  */

@@ -15,7 +15,7 @@ describe.each([
 ])("the %s device flow", (template, screens) => {
   const flow = read(`.devenv/tools/blueprint/flows/${template}.yaml`);
 
-  it("opens the app that blueprint:verify creates", () => {
+  it("opens the app that verify.mjs creates", () => {
     const { bundleId } = appIdentity("@acme/field-notes", "https://github.com/acme/field-notes");
     expect(flow).toContain(`appId: ${bundleId}\n`);
   });

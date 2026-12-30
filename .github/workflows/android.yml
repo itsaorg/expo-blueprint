@@ -33,7 +33,7 @@ jobs:
       - uses: ./.github/actions/setup
       # React Native builds with Java 17, which the runner already has
       - run: echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
-      - run: npm run blueprint:verify -- ${{ matrix.template }} --device=android --step=build
+      - run: node .devenv/tools/blueprint/verify.mjs ${{ matrix.template }} --device=android --step=build
       # The emulator is too slow without the runner's hardware support
       - name: Allow KVM
         run: |
@@ -48,7 +48,7 @@ jobs:
           profile: pixel_7_pro
           cores: 4
           disable-animations: true
-          script: npm run blueprint:verify -- ${{ matrix.template }} --device=android --step=open
+          script: node .devenv/tools/blueprint/verify.mjs ${{ matrix.template }} --device=android --step=open
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:

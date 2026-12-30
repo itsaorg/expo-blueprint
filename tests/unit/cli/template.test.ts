@@ -67,6 +67,13 @@ describe.each(["tabs", "blank"])("init --template %s", (template) => {
     }
   });
 
+  it("lists only scripts whose file it has", () => {
+    const { scripts } = JSON.parse(read("package.json")) as { scripts: Record<string, string> };
+    const files = Object.values(scripts).flatMap((script) => script.match(/\S+\.mjs\b/g) ?? []);
+    expect(files.length).toBeGreaterThan(0);
+    expect(files.filter((file) => !has(file))).toEqual([]);
+  });
+
   it("has the screens of the chosen template", () => {
     const tabs = template === "tabs";
     expect(has("src/app/explore.tsx")).toBe(tabs);

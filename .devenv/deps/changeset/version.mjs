@@ -4,7 +4,8 @@
  * 🏷️ Changeset version
  * ---------------------------------------------------------------
  * Applies pending Changesets: bumps package versions and updates
- * changelogs. Allowed only on `release/*` or `hotfix/*` branches —
+ * changelogs, then puts the new version in `package-lock.json`,
+ * which Changesets leaves alone. Allowed only on `release/*` or `hotfix/*` branches —
  * never on `develop` or `main`. Requires a clean working tree.
  *
  * HOW TO RUN:
@@ -27,6 +28,7 @@
  * //   npm run changeset:version
  */
 
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -35,6 +37,9 @@ import {
   forwardedArgs,
   logError,
   logInfo,
+  logOk,
+  readPackageIdentity,
+  repoRoot,
   runTool,
 } from "../../lib/tool-lib.mjs";
 import { branchMatchesType } from "../../tools/git-flow/utils/gates/branchMatchesType.mjs";
@@ -68,6 +73,23 @@ export function isVersionBranch(branch) {
 }
 
 /**
+ * Puts a version in the two root fields of `package-lock.json` text.
+ *
+ * @param {string} text - Lockfile text.
+ * @param {string} version - Version from `package.json`.
+ * @returns {string} The new text.
+ *
+ * @example
+ * withLockVersion('{"version":"0.1.0","packages":{"":{"version":"0.1.0"}}}', "0.1.1");
+ */
+export function withLockVersion(text, version) {
+  const lock = JSON.parse(text);
+  lock.version = version;
+  if (lock.packages?.[""]) lock.packages[""].version = version;
+  return `${JSON.stringify(lock, null, 2)}\n`;
+}
+
+/**
  * Runs `changeset version` when the branch and clean-tree gates pass.
  *
  * @param {string[]} [args] - Extra args for `changeset version`.
@@ -91,11 +113,18 @@ export function versionChangeset(args = []) {
   }
 
   const cliArgs = ["version"].concat(args);
-  return runTool({
+  const code = runTool({
     label: "changeset:version",
     bin: "changeset",
     args: cliArgs,
   });
+  const lockFile = path.join(repoRoot, "package-lock.json");
+  if (code === 0 && existsSync(lockFile)) {
+    const { version } = readPackageIdentity();
+    writeFileSync(lockFile, withLockVersion(readFileSync(lockFile, "utf8"), version));
+    logOk(`package-lock.json is at ${version}`);
+  }
+  return code;
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
